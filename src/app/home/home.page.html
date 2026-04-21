@@ -1,20 +1,41 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Camera</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div *ngIf="photos.length === 0" class="empty-state">
+    <ion-icon name="images-outline"></ion-icon>
+    <p>No hay fotos aún</p>
+    <span>Toca el botón para agregar una</span>
   </div>
+
+  <ion-card *ngFor="let photo of photos; let i = index" class="photo-card">
+    <img [src]="photo.image" alt="img" class="photo-img"/>
+    <ion-card-header>
+      <ion-card-title class="caption">{{ photo.caption }}</ion-card-title>
+      <ion-card-subtitle>
+        <ion-icon name="calendar-outline"></ion-icon> {{ photo.date }}
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button fill="clear" color="primary" size="small" (click)="editCaption(i)">
+        <ion-icon slot="start" name="pencil-outline"></ion-icon>
+        Editar
+      </ion-button>
+      <ion-button fill="clear" color="danger" size="small" (click)="deletePhoto(i)">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Eliminar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="showOptions()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>
